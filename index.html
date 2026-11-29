@@ -33,7 +33,7 @@
 
                 <p>Before UMD, I earned a master's degree in computer science at <a href="https://www.brown.edu/">Brown University</a>. There I worked with <a href="https://jeffhuang.com/">Dr. Jeff Huang</a> in the <a href="https://hci.cs.brown.edu/">Brown HCI Lab</a>, studying how visualizations affect people's reflection on their personal text data. I also worked with <a href="https://emilywall.github.io/">Dr. Emily Wall</a> at <a href="https://www.emory.edu/">Emory University</a> on visual and tactile perception and on how large language models perform visual analytic tasks.</p>
 
-                <p class="aside">My name sounds roughly like &ldquo;John Jane Shoe.&rdquo; In my free time I like being a barista and a photographer.</p>
+                <p class="aside">My name sounds roughly like &ldquo;John Jane Shoe.&rdquo; In my free time I like being a <a href="#espresso">barista</a> and a <a href="#camera">photographer</a>.</p>
             </section>
 
             <section id="publications" class="publications" aria-labelledby="publications-heading">
@@ -136,11 +136,38 @@
                 </div>
             </section>
 
+            <section id="off-the-clock" class="hobbies" aria-labelledby="hobbies-heading">
+                <div class="section-head">
+                    <h2 id="hobbies-heading">Off the clock</h2>
+                </div>
+
+                <div class="hobby-grid">
+                    <figure class="hobby" id="camera">
+                        <div class="hobby-plate">
+                            <div class="hobby-bar"><span data-corner="fig">Fig. 1</span><span data-corner="title">GFX100RF</span></div>
+                            <div class="hobby-stage" data-figure="camera" tabindex="0" role="button" aria-label="Fujifilm GFX100RF. Press to take a photo."></div>
+                            <div class="hobby-bar"><span data-corner="hint" data-hint>Click to shoot</span><span data-corner="readout" data-readout>f/4 &middot; 1/250 &middot; frame 0</span></div>
+                        </div>
+                        <figcaption>My camera, a Fujifilm GFX100RF: a 102&nbsp;MP medium-format sensor behind a fixed 35&nbsp;mm f/4 lens with a leaf shutter.</figcaption>
+                    </figure>
+
+                    <figure class="hobby" id="espresso">
+                        <div class="hobby-plate">
+                            <div class="hobby-bar"><span data-corner="fig">Fig. 2</span><span data-corner="title">Barista Express</span></div>
+                            <div class="hobby-stage" data-figure="espresso" tabindex="0" role="button" aria-label="Breville Barista Express. Press to pull a shot."></div>
+                            <div class="hobby-bar"><span data-corner="hint" data-hint>Click to brew</span><span data-corner="readout" data-readout>18 g in &middot; ready</span></div>
+                        </div>
+                        <figcaption>My espresso machine, a Breville Barista Express: 18&nbsp;g in, low-pressure pre-infusion, then about 9&nbsp;bar until 36&nbsp;g is in the cup. The shot plays at twice real time.</figcaption>
+                    </figure>
+                </div>
+            </section>
+
             <footer class="footer">
                 <p>Happy to talk about research or collaborations. Email is the best way to reach me.</p>
                 <p class="copyright">&copy; 2026 Zhongzheng Xu</p>
             </footer>
         </main>
     </div>
+    <script src="figures.js" defer></script>
 </body>
 </html>

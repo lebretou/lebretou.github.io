@@ -273,6 +273,170 @@ a:focus-visible {
     color: var(--muted);
 }
 
+/* Off the clock: two small technical figures (figures.js), drawn with the Anatomy kit
+   (MIT, github.com/wheresryan22/anatomy) and recoloured to this page's paper and ink */
+.hobbies {
+    margin-top: clamp(56px, 8vw, 88px);
+
+    --anatomy-paper: var(--bg);
+    --anatomy-face: light-dark(#ffffff, #191a22);
+    --anatomy-top: light-dark(#ffffff, #1c1d26);
+    --anatomy-shade-0: light-dark(#d9d5ce, #111218);
+    --anatomy-shade-1: light-dark(#e4e1db, #14151c);
+    --anatomy-shade-2: light-dark(#edebe7, #17181f);
+    --anatomy-shade-3: light-dark(#f6f5f2, #1a1b23);
+    --anatomy-lit-top: light-dark(#ffffff, #2a2c38);
+    --anatomy-lit-shade: light-dark(#eceae5, #22232d);
+    --anatomy-hi: light-dark(#2a2622, #d8d5ce);
+    --anatomy-mid: light-dark(#8b867f, #74737c);
+    --anatomy-lo: light-dark(#b7b2aa, #4a4a54);
+    --anatomy-faint: light-dark(#d9d5ce, #30313a);
+    --anatomy-lit: light-dark(#000000, #ffffff);
+    --anatomy-halo: light-dark(rgb(110 100 86 / 0.34), rgb(0 0 0 / 0.9));
+    --anatomy-dot: light-dark(#3a3632, #ece9e3);
+    --anatomy-weight: 0.6px;
+
+    --hobby-glass: light-dark(#25221f, #050609);
+    --hobby-recess: light-dark(#4b4742, #0a0b0f);
+    --hobby-blade: light-dark(#5e5952, #2f3039);
+    --hobby-blade-edge: light-dark(#2a2622, #6a6b75);
+    --hobby-dial: light-dark(#ffffff, #1e1f29);
+    --hobby-range: light-dark(#cdc8c0, #3d3e48);
+    --hobby-coffee: light-dark(#4a2c17, #5c3820);
+    --hobby-crema: light-dark(#b27b45, #b9844f);
+    --hobby-stream: light-dark(#6e4224, #b07843);
+    --hobby-bean: light-dark(#6a4426, #7a5434);
+}
+
+.hobbies { container-type: inline-size; }
+
+.hobby-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px 20px;
+    padding-top: 28px;
+}
+@container (min-width: 440px) {
+    .hobby-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Each figure spans two rows of the grid (card, caption) so side-by-side cards match in height */
+.hobby {
+    display: grid;
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+    row-gap: 10px;
+    margin: 0;
+    scroll-margin-top: 32px;
+}
+
+.hobby-plate {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    align-items: center;
+    gap: 6px;
+    padding: 13px 14px;
+    background: var(--bg);
+    box-shadow: 0 0 0 1px var(--rule);
+}
+
+/* The four corners: figure number and name above the drawing, hint and live readout below.
+   On a narrow card the right-hand item drops to its own line instead of colliding. */
+.hobby-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 4px 12px;
+    font-family: var(--sans);
+    font-size: 0.6875rem;
+    line-height: 1.3;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+}
+.hobby-bar > :last-child { margin-left: auto; }
+.hobby-bar [data-corner="fig"] { color: var(--ink); }
+.hobby-bar [data-corner="title"],
+.hobby-bar [data-corner="hint"] { text-transform: uppercase; letter-spacing: 0.1em; }
+.hobby-bar [data-corner="readout"] { color: var(--ink); font-variant-numeric: tabular-nums; }
+
+.hobby-stage {
+    display: block;
+    aspect-ratio: 300 / 260;
+    cursor: pointer;
+    border-radius: 2px;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+}
+.hobby-stage:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+}
+
+.hobby figcaption {
+    align-self: start;
+    font-family: var(--sans);
+    font-size: var(--size-small);
+    line-height: 1.5;
+    color: var(--muted);
+    text-wrap: pretty;
+}
+
+/* The kit's drawing styles, trimmed to what the two figures use */
+.hobbies .iso-svg { display: block; width: 100%; height: auto; overflow: visible; }
+.hobbies .iso-svg path,
+.hobbies .iso-svg circle,
+.hobbies .iso-svg ellipse { vector-effect: non-scaling-stroke; }
+.hobbies .iso-fill { fill: var(--anatomy-paper); stroke: none; }
+.hobbies .iso-solid[data-lit] > .iso-fill { fill: var(--anatomy-face); }
+.hobbies .iso-shade,
+.hobbies .iso-top { stroke: none; }
+.hobbies .iso-shade[data-shade="0"] { fill: var(--anatomy-shade-0); }
+.hobbies .iso-shade[data-shade="1"] { fill: var(--anatomy-shade-1); }
+.hobbies .iso-shade[data-shade="2"] { fill: var(--anatomy-shade-2); }
+.hobbies .iso-shade[data-shade="3"] { fill: var(--anatomy-shade-3); }
+.hobbies .iso-top { fill: var(--anatomy-top); }
+.hobbies .iso-solid[data-lit] > .iso-top { fill: var(--anatomy-lit-top); }
+.hobbies .iso-solid[data-lit] > .iso-shade { fill: var(--anatomy-lit-shade); }
+.hobbies .iso-solid[data-seamless] > .iso-shade { stroke-width: 0.4; stroke-linejoin: round; }
+.hobbies .iso-solid[data-seamless] > .iso-shade[data-shade="0"] { stroke: var(--anatomy-shade-0); }
+.hobbies .iso-solid[data-seamless] > .iso-shade[data-shade="1"] { stroke: var(--anatomy-shade-1); }
+.hobbies .iso-solid[data-seamless] > .iso-shade[data-shade="2"] { stroke: var(--anatomy-shade-2); }
+.hobbies .iso-solid[data-seamless] > .iso-shade[data-shade="3"] { stroke: var(--anatomy-shade-3); }
+.hobbies .iso-solid[data-lit] > .iso-edge { stroke: var(--anatomy-lit); }
+.hobbies .iso-halo { fill: var(--anatomy-halo); stroke: none; filter: blur(9px); transform: translateY(3px); }
+.hobbies .iso-line { fill: none; stroke: var(--anatomy-lo); stroke-width: var(--anatomy-weight); stroke-linecap: round; stroke-linejoin: round; }
+.hobbies .iso-line[data-tone="hi"] { stroke: var(--anatomy-hi); }
+.hobbies .iso-line[data-tone="mid"] { stroke: var(--anatomy-mid); }
+.hobbies .iso-line[data-tone="faint"] { stroke: var(--anatomy-faint); }
+.hobbies .iso-line[data-tone="lit"] { stroke: var(--anatomy-lit); }
+.hobbies .iso-dots circle { fill: var(--anatomy-dot); stroke: none; opacity: 0.32; }
+.hobbies .iso-dots[data-tone="hi"] circle { opacity: 0.85; }
+.hobbies .iso-dots[data-tone="mid"] circle { opacity: 0.45; }
+.hobbies .iso-face-text { fill: var(--anatomy-mid); font-family: var(--sans); font-weight: 500; letter-spacing: 0.14em; }
+
+/* Parts that are not paper and ink: glass, shutter blades, the gauge face, coffee, beans */
+.hobbies .hobby-recess { fill: var(--hobby-recess); }
+.hobbies .hobby-glass { fill: var(--hobby-glass); }
+.hobbies .hobby-inside { fill: var(--anatomy-shade-1); }
+.hobbies .hobby-blade { fill: var(--hobby-blade); stroke: var(--hobby-blade-edge); stroke-width: 0.5px; }
+.hobbies .hobby-glint { fill: none; stroke: rgb(255 255 255 / 0.6); stroke-width: 1px; stroke-linecap: round; }
+.hobbies .hobby-glint[data-soft] { stroke: rgb(255 255 255 / 0.3); }
+.hobbies .hobby-dial { fill: var(--hobby-dial); }
+.hobbies .hobby-range { fill: none; stroke: var(--hobby-range); stroke-width: 2.4px; }
+.hobbies .hobby-cap { fill: var(--anatomy-lit); }
+.hobbies .hobby-coffee { fill: var(--hobby-coffee); }
+.hobbies .hobby-crema { fill: var(--hobby-crema); opacity: 0.85; }
+.hobbies .hobby-stream { fill: none; stroke: var(--hobby-stream); stroke-linecap: round; }
+.hobbies .hobby-stream[data-drip] { stroke-dasharray: 2 6; }
+.hobbies .hobby-handle { fill: none; stroke: var(--anatomy-hi); stroke-width: 3.4px; stroke-linecap: round; }
+.hobbies .hobby-handle-in { fill: none; stroke: var(--anatomy-top); stroke-width: 1.6px; stroke-linecap: round; }
+.hobbies .hobby-tint > .iso-fill,
+.hobbies .hobby-tint > .iso-shade,
+.hobbies .hobby-tint > .iso-top { fill-opacity: 0.6; }
+.hobbies .hobby-beans ellipse { fill: var(--hobby-bean); opacity: 0.5; }
+.hobbies .hobby-beans path { fill: none; stroke: var(--anatomy-paper); stroke-width: 0.5px; opacity: 0.6; }
+
 @media (prefers-reduced-motion: reduce) {
     a { transition: none; }
 }
